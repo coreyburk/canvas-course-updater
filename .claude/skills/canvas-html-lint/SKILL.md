@@ -5,7 +5,7 @@ description: Use when Corey asks to lint, scan, or fix Canvas HTML rule violatio
 
 # Canvas HTML Lint
 
-Checks Canvas page and assignment HTML against the mechanical rules in `CLAUDE.md` ("Non-negotiable standards" and "Canvas HTML rules"). Distinct from `visual-template-audit`: this catches markup-hygiene and structural violations that break rendering or get silently stripped by Canvas.
+Checks Canvas page and assignment HTML against the mechanical rules in `docs/canvas-html-standards.md` (linked from `CLAUDE.md`). Distinct from `visual-template-audit`: this catches markup-hygiene and structural violations that break rendering or get silently stripped by Canvas.
 
 ## Step 0 - Low-Context Automated Tooling
 **Do NOT pull every page body into LLM context via `get_page_content` just to scan for lint issues.** Use the deterministic CLI linter (`tools/canvas_lint.py` and `tools/canvas_sync.py`):

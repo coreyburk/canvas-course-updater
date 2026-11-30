@@ -23,7 +23,8 @@ lint, and sync Canvas HTML without flooding LLM conversation context.
 
 | Path | Holds |
 |---|---|
-| `CLAUDE.md` / `AGENTS.md` | Standing rules: templates, conventions, known API limitations. |
+| `CLAUDE.md` / `AGENTS.md` | Starting point: hard rules and an index. Detail lives in `docs/`. |
+| `docs/` | Topic files: Canvas HTML standards, assignment and visual templates, authoring workflow, Canvas API limits, MCP transport, repo tools, cost and model choice. |
 | `CHANGELOG.md` | Session history, newest first. |
 | `courses/{CODE}.md` | Concise per-course live status, IDs, decisions, and pending work. |
 | `courses/{CODE}/` | Per-course reference material: lab briefs, audits, reference scripts. |
