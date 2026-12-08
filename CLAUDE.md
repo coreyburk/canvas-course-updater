@@ -184,7 +184,14 @@ structural.
   computers and repositories. `model_cost_check.py` reads local logs for all
   three tools (`--source claude|codex|agy|all`, default `all`), and
   `--all-projects` widens to every repo on *this* machine, not other machines.
-  A run on one machine is a partial picture; say so when reporting.
+  A run on one machine is a partial picture; say so when reporting. For a
+  cross-machine total use the push model: run `--export <folder>` on each
+  machine (aggregate token counts only, no paths or content; refuses a folder
+  inside this public repo), keep that folder outside the repo (OneDrive or a
+  network share), then `--merge <folder>` on any machine. Merge warns about
+  missing, stale, or short-coverage exports. ChatGPT web and Claude Desktop
+  chat leave no readable logs, so they stay uncovered; the Claude console
+  (Group by Product) is the complete source for metered dollars.
 - **Historical snapshot (2026-11-10, one machine, `D:` repo path, not current
   pricing):** token mix 118.6M cache read / 0.73M write / 0.31M output:
 
@@ -269,7 +276,8 @@ structural.
   Codex (`~/.codex/sessions`, including Plus subscription rate-limit headroom),
   and Antigravity (`~/.gemini/antigravity-cli/conversations/*.db`) on every
   current model, with pricing fetched live from Anthropic, OpenAI, and Google.
-  Read-only, no Canvas calls.
+  Read-only, no Canvas calls. `--export DIR` / `--merge DIR` implement the
+  cross-machine push model (see the cost section above).
 
 ## Known Canvas API limitations
 - `course_identifier` needs the numeric ID, not the course code string.

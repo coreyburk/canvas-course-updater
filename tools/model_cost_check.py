@@ -31,10 +31,21 @@ Usage (repo root; ASCII output):
   python tools/model_cost_check.py --day 2026-11-09 --billed 62.37   # Claude only
   python tools/model_cost_check.py --include-mythos      # limited-availability models
 
-Logs are per machine. Run this on every machine you work on; one run is a
-partial picture. Days are UTC dates (the Claude console's usage chart is UTC).
-Output is aggregate numbers only; no transcript content is printed. Reads local
-files and three public docs pages. Touches nothing in Canvas.
+Logs are per machine, so one run is a partial picture. For one cross-machine
+total, push aggregates and merge them:
+  1. On every machine:   python tools/model_cost_check.py --export <shared folder>
+     Covers all repos on that machine for the last 35 days and writes
+     <hostname>.json. Fetches no prices. The file holds token totals per
+     day/model/tool only: no paths, repo names or transcript content. The folder
+     must be OUTSIDE this public repo; --export refuses to write inside it.
+  2. On any machine:     python tools/model_cost_check.py --merge <shared folder> --days 30
+     Sums every machine's file, reprices at live prices, adds a by-machine table
+     and warns about missing or stale exports. --billed works here too, now
+     against a complete total instead of one machine's share.
+
+Days are UTC dates (the Claude console's usage chart is UTC). Report output is
+aggregate numbers only; no transcript content is printed. Reads local files
+(or the export folder) and three public docs pages. Touches nothing in Canvas.
 """
 import argparse
 import datetime as dt
@@ -42,6 +53,7 @@ import glob
 import json
 import os
 import re
+import socket
 import sqlite3
 import sys
 import urllib.request
@@ -453,16 +465,27 @@ def cost_rec(entry, r):
     return total, r["read"] * p["read"] / 1e6
 
 
+TIER_EDGES = (100_000, 200_000, 272_000)  # every tier boundary in use
+
+
+def tier_index(ctx):
+    return sum(ctx > e for e in TIER_EDGES)
+
+
 def tiered(recs):
     """Bucket requests by prompt size so per-request tiered pricing stays right
-    after aggregation. Edges cover every tier boundary in use (100k/200k/272k)."""
-    edges = (100_000, 200_000, 272_000)
+    after aggregation. Records may already be buckets (they carry "n"): prompt
+    size is then the per-request average, which stays inside its bucket's tier."""
     out = {}
     for r in recs:
-        ctx = r["inp"] + r["read"] + r["w5"] + r["w1"]
-        k = sum(ctx > e for e in edges)
-        add(out.setdefault(k, new_bucket()), r)
+        ctx = (r["inp"] + r["read"] + r["w5"] + r["w1"]) / max(r.get("n", 1), 1)
+        add(out.setdefault(tier_index(ctx), new_bucket()), r)
     return list(out.values())
+
+
+def nreq(rs):
+    """Request count of records that may be single requests or buckets."""
+    return sum(r.get("n", 1) for r in rs)
 
 
 def cost_many(entry, buckets):
@@ -471,6 +494,121 @@ def cost_many(entry, buckets):
         c, r = cost_rec(entry, b)
         t, rd = t + c, rd + r
     return t, rd
+
+
+# ----------------------------------------------------- export and merge --
+
+SCHEMA = "model_cost_export/1"
+EXPORT_DAYS = 35
+
+
+def actual_cost(recs, prices):
+    """Dollars for records on the model that actually ran (unpriced models excluded)."""
+    by_model = {}
+    for r in recs:
+        by_model.setdefault(r["model"], []).append(r)
+    total = 0.0
+    for model, rs in by_model.items():
+        _, entry, _ = lookup(prices, model)
+        if entry:
+            total += cost_many(entry, tiered(rs))[0]
+    return total
+
+
+def export_machine(outdir, name, end, ndays, chosen):
+    """Write this machine's aggregate usage (all repos) to <outdir>/<name>.json.
+    Token totals per day/model/prompt-size tier only: no paths, repo names, or
+    transcript content. Needs no prices, so it works offline."""
+    out = os.path.abspath(outdir)
+    try:
+        inside = os.path.commonpath([os.path.normcase(out), os.path.normcase(REPO)]) \
+            == os.path.normcase(REPO)
+    except ValueError:  # different drives cannot nest
+        inside = False
+    if inside:
+        sys.exit("Refusing to export inside this repo (%s): it is public. "
+                 "Pick a folder outside it." % REPO)
+    days = {(end - dt.timedelta(days=i)).isoformat() for i in range(ndays)}
+    doc = {"schema": SCHEMA, "machine": name,
+           "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "window": {"start": min(days), "end": max(days)}, "sources": {}}
+    print("Exporting %s (all repos, %s .. %s):" % (name, min(days), max(days)))
+    for s in chosen:
+        recs, nfiles, limits = SOURCES[s][1](True, None)
+        buckets = {}
+        for r in recs:
+            if r["day"] not in days:
+                continue
+            k = tier_index(r["inp"] + r["read"] + r["w5"] + r["w1"])
+            add(buckets.setdefault((r["day"], r["model"], k), new_bucket()), r)
+        doc["sources"][s] = {
+            "files": nfiles,
+            "buckets": [dict(day=d, model=m, tier=k, **b) for (d, m, k), b in sorted(buckets.items())],
+            "limits": [{"plan": p, "window": w, "minutes": mins, "used": v["used"],
+                        "ts": v["ts"], "peak": v["peak"]} for (p, w, mins), v in limits.items()],
+        }
+        print("  %-12s %6d requests in %3d buckets from %d log files"
+              % (SOURCES[s][0], sum(b["n"] for b in buckets.values()), len(buckets), nfiles))
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".json")
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1)
+    os.replace(path + ".tmp", path)  # a half-written file never appears in the folder
+    print("Wrote %s" % path)
+
+
+def load_exports(dirpath, days, chosen):
+    """Read every machine's export in dirpath into the loaders' (recs, nfiles, limits)
+    shape, plus per-machine records and warnings about missing or stale data."""
+    files = sorted(glob.glob(os.path.join(dirpath, "*.json")))
+    if not files:
+        sys.exit("No exports found in %s. Run --export on each machine first." % dirpath)
+    data = {s: ([], 0, {}) for s in chosen}
+    machines, per_machine, warnings = [], {}, []
+    now = dt.datetime.now(dt.timezone.utc)
+    for fn in files:
+        try:
+            with open(fn, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except (OSError, ValueError):
+            warnings.append("could not read %s; skipped" % os.path.basename(fn))
+            continue
+        if not isinstance(doc, dict) or doc.get("schema") != SCHEMA:
+            warnings.append("%s is not a %s file; skipped" % (os.path.basename(fn), SCHEMA))
+            continue
+        name = doc.get("machine") or os.path.basename(fn)
+        if name in per_machine:
+            warnings.append("two exports claim the machine name %s; both counted, "
+                            "check for double counting" % name)
+        gen = dt.datetime.strptime(doc["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        win = doc.get("window") or {}
+        age_h = (now - gen).total_seconds() / 3600
+        if win.get("start") and min(days) < win["start"]:
+            warnings.append("%s: export starts %s, so earlier days in the window are missing for it"
+                            % (name, win["start"]))
+        if win.get("end") and win["end"] < max(days):
+            warnings.append("%s: export ends %s, so later days in the window are missing for it"
+                            % (name, win["end"]))
+        elif max(days) >= TODAY.isoformat() and age_h > 24:
+            warnings.append("%s: last exported %.0fh ago; usage since then is not included"
+                            % (name, age_h))
+        machines.append(name)
+        per_machine[name] = {"gen": gen}
+        for s in chosen:
+            src = (doc.get("sources") or {}).get(s)
+            if src is None:
+                warnings.append("%s: export has no %s data" % (name, SOURCES[s][0]))
+                continue
+            recs = [{k: b[k] for k in ("day", "model", "n", "inp", "out", "read", "w5", "w1")}
+                    for b in src.get("buckets", []) if b["day"] in days]
+            all_recs, nfiles, limits = data[s]
+            all_recs.extend(recs)
+            for l in src.get("limits", []):
+                limits[("%s@%s" % (l["plan"], name), l["window"], l["minutes"])] = {
+                    "ts": l["ts"], "used": l["used"], "peak": l["peak"]}
+            data[s] = (all_recs, nfiles + src.get("files", 0), limits)
+            per_machine[name][s] = recs
+    return {"data": data, "machines": machines, "per_machine": per_machine, "warnings": warnings}
 
 
 # ------------------------------------------------------------------- main --
@@ -495,16 +633,16 @@ def report(label, note, recs, nfiles, limits, prices, candidates, args):
     for r in recs:
         by_model.setdefault(r["model"], []).append(r)
     actual, unpriced, priced_recs = 0.0, [], []
-    for model, rs in sorted(by_model.items(), key=lambda kv: -len(kv[1])):
+    for model, rs in sorted(by_model.items(), key=lambda kv: (-nreq(kv[1]), kv[0])):
         name, entry, why = lookup(prices, model)
         if entry:
             c, _ = cost_many(entry, tiered(rs))
             actual += c
             priced_recs.extend(rs)
-            print("  %-34s %6d requests  $%9.2f%s" % (model[:34], len(rs), c, why))
+            print("  %-34s %6d requests  $%9.2f%s" % (model[:34], nreq(rs), c, why))
         else:
             unpriced.append(model)
-            print("  %-34s %6d requests  (no live price found)" % (model[:34], len(rs)))
+            print("  %-34s %6d requests  (no live price found)" % (model[:34], nreq(rs)))
     print("  %-34s %6s           $%9.2f" % ("TOTAL (priced models)", "", actual))
     if unpriced:
         print("  WARNING: no price for %s; totals exclude them." % ", ".join(unpriced))
@@ -541,7 +679,7 @@ def report(label, note, recs, nfiles, limits, prices, candidates, args):
                 _, entry, _ = lookup(prices, model)
                 if entry:
                     c += cost_many(entry, tiered(rs))[0]
-            print("  %s  $%9.2f   %d requests" % (day, c, sum(len(v) for v in days[day].values())))
+            print("  %s  $%9.2f   %d requests" % (day, c, sum(nreq(v) for v in days[day].values())))
     return actual
 
 
@@ -549,17 +687,31 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--source", choices=["all"] + list(SOURCES), default="all")
     ap.add_argument("--day", help="UTC day YYYY-MM-DD (default: today UTC)")
-    ap.add_argument("--days", type=int, default=1, help="window length ending at --day")
+    ap.add_argument("--days", type=int, default=None,
+                    help="window length ending at --day (default 1; %d with --export)" % EXPORT_DAYS)
     ap.add_argument("--all-projects", action="store_true",
                     help="every repo on this machine, not just this one")
     ap.add_argument("--project-dir", help="Claude Code transcript directory (default: this repo's)")
     ap.add_argument("--include-mythos", action="store_true", help="include limited-availability models")
     ap.add_argument("--billed", type=float, help="Claude console dollar figure for the window")
+    ap.add_argument("--export", metavar="DIR",
+                    help="write this machine's aggregate usage (all repos) to DIR/<machine>.json and exit; "
+                         "DIR must be outside this repo")
+    ap.add_argument("--machine-name", help="name used by --export (default: this computer's hostname)")
+    ap.add_argument("--merge", metavar="DIR", help="report on every machine's export found in DIR")
     args = ap.parse_args()
+    if args.export and args.merge:
+        ap.error("--export and --merge are separate steps; run them one at a time")
 
     end = dt.date.fromisoformat(args.day) if args.day else TODAY
-    days = {(end - dt.timedelta(days=i)).isoformat() for i in range(max(args.days, 1))}
+    ndays = max(args.days if args.days is not None else (EXPORT_DAYS if args.export else 1), 1)
+    days = {(end - dt.timedelta(days=i)).isoformat() for i in range(ndays)}
     chosen = list(SOURCES) if args.source == "all" else [args.source]
+
+    if args.export:
+        export_machine(args.export, args.machine_name or socket.gethostname(), end, ndays, chosen)
+        return
+    merged = load_exports(args.merge, days, chosen) if args.merge else None
 
     need = {p for s in chosen for p in SOURCES[s][2]}
     prices = {}
@@ -571,14 +723,23 @@ def main():
         prices.update(prices_gemini())
 
     window = end.isoformat() if len(days) == 1 else "%s .. %s" % (min(days), end.isoformat())
-    print("Window (UTC days): %s    scope: %s    machine logs only"
-          % (window, "all projects" if args.all_projects else os.path.basename(REPO)))
+    if merged:
+        scope = "%d machine export(s): %s" % (len(merged["machines"]), ", ".join(merged["machines"]))
+    else:
+        scope = "%s    machine logs only" % ("all projects" if args.all_projects else os.path.basename(REPO))
+    print("Window (UTC days): %s    scope: %s" % (window, scope))
+    if merged:
+        for w in merged["warnings"]:
+            print("  WARNING: %s" % w)
 
     grand = {}
     for s in chosen:
         label, loader, candidates, note = SOURCES[s]
-        recs, nfiles, limits = loader(args.all_projects, args.project_dir)
-        recs = [r for r in recs if r["day"] in days]
+        if merged:
+            recs, nfiles, limits = merged["data"][s]
+        else:
+            recs, nfiles, limits = loader(args.all_projects, args.project_dir)
+            recs = [r for r in recs if r["day"] in days]
         grand[label] = report(label, note, recs, nfiles, limits, prices, candidates, args)
         if s == "claude" and args.billed and grand[label]:
             print("  Billed figure given: $%.2f -> estimate/billed = %.2f"
@@ -590,14 +751,30 @@ def main():
         for label, c in grand.items():
             print("  %-14s $%9.2f" % (label, c))
 
+    if merged:
+        print("\n" + "=" * 78)
+        print("By machine (live API prices, on the model that ran):")
+        print("  %-22s" % "machine" + "".join(" %12s" % SOURCES[s][0] for s in chosen)
+              + "   last export (UTC)")
+        for name in merged["machines"]:
+            pm = merged["per_machine"][name]
+            cells = "".join(" %12s" % (("$%.2f" % actual_cost(pm[s], prices)) if s in pm else "-")
+                            for s in chosen)
+            print("  %-22s%s   %s" % (name[:22], cells, pm["gen"].strftime("%Y-%m-%d %H:%M")))
+
     print("\nNotes:")
     print("  - Prices fetched live: %s" % ", ".join(
         u for p, u in (("anthropic", ANTHROPIC_URL), ("openai", OPENAI_URL), ("google", GEMINI_URL)) if p in need))
     print("  - Repricing holds token counts fixed. Tokenizers and retry counts differ by model,")
     print("    so treat it as a ceiling on savings. Judge cost per finished task, not per request.")
-    print("  - Logs are per machine. Run on every machine for the full picture.")
-    if not args.all_projects:
-        print("  - Only this repo. Add --all-projects to include every repo on this machine.")
+    if merged:
+        print("  - Merged from exports: each machine counts as of its last --export. A machine")
+        print("    with no export, or a stale one, is missing or partial; see warnings above.")
+    else:
+        print("  - Logs are per machine. For one cross-machine total, run --export on each")
+        print("    machine, then --merge the folder.")
+        if not args.all_projects:
+            print("  - Only this repo. Add --all-projects to include every repo on this machine.")
 
 
 if __name__ == "__main__":
