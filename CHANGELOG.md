@@ -15,6 +15,17 @@ over anything in this log.
 
 ---
 
+## BIT360 (3644702) - Resource page consolidation (2026-11-19)
+
+- Deleted all 12 Reading assignments (0 pts, no submissions). The "Reading" group remains, empty at 0% weight.
+- Deleted the unpublished Module 1 draft and the three unpublished Week 1 duplicates (Information Security Fundamentals, SysInternals Tools Hands-On Guide, Lab Environment Setup).
+- Deleted the 15 unpublished "Student Guide:" drafts after merging their unique topics into published pages. Backups are in `archive/courses/BIT360-drafts-2026-11-19/`.
+- Merged into published pages: Week 2.2 (DDoS, web attacks, insider threats), Week 3.2 (recovery phases, restore validation), Week 4.1 (containment, eradication, program metrics), Week 4.2 (breach notification, GDPR, HIPAA/PCI, legal hold), Week 4.3 (competency levels, certifications, training structure), Week 5.3 (threat intelligence), Week 7.1 (network and memory forensics, malware analysis), Week 7.3 (maturity models, SOAR, AI in IR).
+- Expanded and standardized: Week 1.1, 1.2, 1.3, 2.1, 2.3, 3.1, 3.3, 4.x, 5.x, 6.x, 8.x, 9.x, 10.x pages with topic gaps filled.
+- Removed lab, assignment, training, and cross-page references from all student-facing pages. Course schedule wording ("this week") replaced.
+- Publish state unchanged except as noted. Week 8 to 10 pages remain unpublished. Week 8.2 is still unpublished.
+- Open: "Week n" prefixes and "Student Guide"/"Student Page" title patterns not yet renamed. Week 9 pages overlap Week 3 and 4 content and need a duplicate review.
+
 ## BIT300 (3664301) - Course evaluation (2026-11-12)
 
 Read-only evaluation of the course: structure, pacing, PLO coverage, and hygiene. No Canvas writes. Findings and proposed plan in [`courses/BIT300.md`](courses/BIT300.md). Key points: Phoenix Project is a standalone ~8-week module (breaks 1-week pacing); no security, governance/compliance, or business-decision content (PLO3, PLO4, PLO5 gaps); orphan duplicate `[L] Systems Setup` (40498720); placeholder `Participation ??/??`; four stray published `[GIT]` pages; em dash and `<pre>` lint failures across 33 items. Structural changes await Corey's approval.

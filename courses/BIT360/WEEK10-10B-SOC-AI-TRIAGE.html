@@ -1,0 +1,115 @@
+<table style="background-color: #eaf4fb; width: 100%; border-collapse: collapse; border: 2px solid #2980b9;">
+<tbody>
+<tr>
+<td style="padding: 20px;">
+<h3 style="color: #1a5276; margin-top: 0;">Purpose</h3>
+<p>Security Operations Center (SOC) analysts decide, many times per shift, whether an alert is a real attack, a harmless event, or something that needs a senior analyst. Their output is a short triage note and, when needed, a handoff that the next shift can act on without re-doing the work. Many SOCs now give analysts AI assistants to summarize log clusters and draft search queries. The analysts who use these tools well treat the output as a junior colleague's draft: they check every claim against the raw evidence before anything reaches a decision. In this assignment you triage alerts the way a Tier 1 analyst does and use an AI assistant for the parts that take time, then verify what it told you.</p>
+<p style="margin: 8px 0 0 0;"><strong>Course Learning Outcomes:</strong></p>
+<ul>
+<li>Demonstrate how to create policies and procedures based on business requirements for Incident response, disaster recovery, and business continuity.</li>
+<li>Detect and investigate security incidents using centralized log analysis.</li>
+</ul>
+<p style="margin: 8px 0 0 0;"><strong>Program Outcomes:</strong></p>
+<ul>
+<li>Create and administer integrated systems implementing a variety of networking technologies and operating systems</li>
+<li>Make appropriate business-related decisions regarding the use of on-premises hardware, cloud computing, mobile devices, and other emerging technologies</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+
+<table style="background-color: #fef9e7; width: 100%; border-collapse: collapse; margin-top: 15px; border: 2px solid #d4ac0d;">
+<tbody>
+<tr>
+<td style="padding: 20px;">
+<h3 style="color: #9a7d0a; margin-top: 0;">Task</h3>
+<p>Triage eight alerts from a SOC log dataset, use an approved AI assistant on three of them, verify the AI output against the raw logs, and write a Tier 2 handoff for one incident that needs escalation.</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Setup</h3>
+<p>Use the synthetic SOC dataset posted with this assignment. It was generated for this course. Do not add real logs, real credentials, or personal data to any tool or document.</p>
+<p><span style="background-color: #ffff00;"><strong>Hint:</strong></span> Work through all eight alerts before using the AI assistant. Your own first read is the baseline you will compare the AI output against.</p>
+
+<h3>Part 1: Tier 1 Triage</h3>
+<ol>
+<li>Open the alert list in Splunk and review the eight alerts.</li>
+<li>For each alert, record the classification (true positive, false positive, or needs escalation), the MITRE ATT&amp;CK technique ID that best fits (if any), and one sentence of evidence from the logs.</li>
+</ol>
+<p><img src="https://img.icons8.com/carbon-copy/2x/camera.png" alt="Screenshot required" width="25" height="25" loading="lazy"> Include a screenshot of the alert list and your triage table.</p>
+
+<h3>Part 2: AI-Assisted Analysis</h3>
+<p>Choose three of the eight alerts. For each one, use the approved AI assistant to do all three of these:</p>
+<ol>
+<li>Summarize the related log events.</li>
+<li>Draft one SPL query that would find related activity across the dataset.</li>
+<li>Propose a triage hypothesis (what the activity most likely is).</li>
+</ol>
+<p>Record every prompt and output in the AI Use Log below. Keep the prompts short and specific. Do not paste the entire dataset.</p>
+
+<h3>Part 3: Verify the AI Output</h3>
+<p>For each AI output, check every claim against the raw logs. Run every SPL query. Find at least two errors, unsupported claims, or invented fields across your three alerts. For each one, state the evidence that shows the problem and the correction you made.</p>
+
+<h3>Part 4: Escalate and Hand Off</h3>
+<p>Escalate one incident to Tier 2 and write a one-page shift handoff. Include:</p>
+<ul>
+<li>What happened, in order, with timestamps</li>
+<li>The evidence you verified</li>
+<li>What you could not verify, marked clearly as unverified</li>
+<li>The containment action you recommend</li>
+<li>Open questions for the next shift</li>
+</ul>
+
+<h3>AI Use Log (required)</h3>
+<p>Complete one row for every AI interaction.</p>
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc; margin-bottom: 15px;">
+<tbody>
+<tr style="background-color: #2C2C2A;">
+<td style="color: #fff; padding: 8px;">#</td>
+<td style="color: #fff; padding: 8px;">Alert</td>
+<td style="color: #fff; padding: 8px;">Prompt (summary)</td>
+<td style="color: #fff; padding: 8px;">AI output (key claim)</td>
+<td style="color: #fff; padding: 8px;">Verified? (Y/N and evidence)</td>
+<td style="color: #fff; padding: 8px;">What you changed and why</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="padding: 8px;">1</td>
+<td style="padding: 8px;">&nbsp;</td>
+<td style="padding: 8px;">&nbsp;</td>
+<td style="padding: 8px;">&nbsp;</td>
+<td style="padding: 8px;">&nbsp;</td>
+<td style="padding: 8px;">&nbsp;</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Deliverables</h3>
+<p>Submit one document (PDF or Word) that contains, in this order:</p>
+<ol>
+<li>A cover page with your name, course, and assignment</li>
+<li>The Part 1 triage table and alert-list screenshot</li>
+<li>The Part 2 analysis for your three alerts, including the SPL queries you ran</li>
+<li>The Part 3 verification notes</li>
+<li>The Part 4 Tier 2 handoff</li>
+<li>The completed AI Use Log</li>
+</ol>
+
+<table style="background-color: #eafaf1; width: 100%; border-collapse: collapse; margin-top: 15px; border: 2px solid #27ae60;">
+<tbody>
+<tr>
+<td style="padding: 20px;">
+<h3 style="color: #1e8449; margin-top: 0;">Criteria for Success</h3>
+<p>Your submission earns full marks when it meets all of the following:</p>
+<ul>
+<li><strong>Tier 1 triage:</strong> Classifications, ATT&amp;CK technique IDs, and evidence are correct for at least seven of the eight alerts.</li>
+<li><strong>AI verification:</strong> At least two AI errors or unsupported claims are identified with evidence and corrected.</li>
+<li><strong>Escalation handoff:</strong> The handoff is complete and separates verified facts from unverified claims.</li>
+<li><strong>AI Use Log:</strong> Every AI interaction is logged honestly, and no data-handling rules were broken.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
