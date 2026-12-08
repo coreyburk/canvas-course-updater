@@ -15,6 +15,13 @@ over anything in this log.
 
 ---
 
+## BIT360 (3644702) - Week 10 SOC/AI triage assignment (2026-12-08)
+
+- Added 10B "AI-Assisted SOC Alert Triage" as an unpublished assignment in Week 10 (Canvas 40586715). It is Extra Credit, 0 pts, for this offering only; the next offering runs it as a full 100-pt assignment. The Guest Speaker assignment is unchanged.
+- Added a 5-criterion rubric (Canvas 3817227, 100 pts, Well Formatted Document as Criterion 1), created through the REST API after the rubric tool returned 500.
+- Added Week 10.4 "SOC Operations and AI-Assisted Alert Triage" as an unpublished student resource page (Canvas page 28921099). Module placement is off by one (position 19, intended 20) and not yet corrected. Word count is below the skill range; not yet reviewed by Corey.
+- Recorded the DR-centered redesign direction and Week 10 decisions in `courses/BIT360-2026.md`.
+
 ## BIT360 (3644702) - Resource page consolidation (2026-11-19)
 
 - Deleted all 12 Reading assignments (0 pts, no submissions). The "Reading" group remains, empty at 0% weight.
@@ -26,6 +33,40 @@ over anything in this log.
 - Publish state unchanged except as noted. Week 8 to 10 pages remain unpublished. Week 8.2 is still unpublished.
 - Open: "Week n" prefixes and "Student Guide"/"Student Page" title patterns not yet renamed. Week 9 pages overlap Week 3 and 4 content and need a duplicate review.
 
+## Unique Daily Attendance Quiz Questions across ITH216, PRO381-S2, and BIT360 (2026-11-17)
+
+Replaced the single per-week repeated question with 5 distinct daily questions (`Monday`-`Friday`) per week across all three courses (125 unique questions total: 50 in ITH216 `3646987`, 25 in PRO381-S2 `3644906`, 50 in BIT360 `3644702`), each tailored to that specific week's course topics:
+- **Config schema & validation (`tools/create_attendance_quizzes.py`, `quizzes/attendance/*.json`):** Each week entry in `weeks_data` now defines `"days": {"Monday": ..., "Tuesday": ..., "Wednesday": ..., "Thursday": ..., "Friday": ...}`. `validate_config()` enforces that all 5 days are present per week, every question has 2-6 non-duplicate options with no em dashes, and every question is unique across the entire course.
+- **In-place question sync & published quiz save (`unpublished_changes?`):** `tools/create_attendance_quizzes.py` now compares existing Canvas quiz questions against the config and updates `question_name`, `question_text`, and `answers` in place via `PUT /courses/:id/quizzes/:qid/questions/:question_id`. In Canvas LMS (`app/models/quizzes/quiz.rb`), editing a question sets `last_edited_at = Time.now.utc`, which shows the *"You have made changes to the questions in this quiz..."* banner on published quizzes whenever `last_edited_at > published_at`; the REST API only updates `published_at` and regenerates `quiz_data` when `workflow_state` transitions from `published: false` to `published: true`. `sync_quiz()` now automatically toggles `published: false` -> `published: true` (`notify_of_update: false`) on any published quiz without submissions (`unpublishable: true`), clearing the banner on all 14 future published quizzes across the three courses (while the 106 unpublished quizzes generate fresh `published_at` when published on class days; only the 5 already-submitted Monday/Tuesday quizzes with `unpublishable: false` require clicking "Save It Now" in the UI if you wish to dismiss the banner on past days).
+
+---
+
+## Rename Participation Quizzes to Attendance Quizzes across ITH216, PRO381-S2, and BIT360 (2026-11-17)
+
+Renamed the daily survey quizzes from "Participation" to "Attendance" across all three configured courses and the repo tooling:
+- **Canvas quizzes (125 total: 50 in ITH216 `3646987`, 25 in PRO381-S2 `3644906`, 50 in BIT360 `3644702`):** Renamed in place from `Participation Quiz - Week N Day` to `Attendance Quiz - Week N Day`, updated quiz descriptions (`Attendance check for Week N...`) and question names (`Week N attendance question`), preserving quiz IDs, published state, access codes, and module placements (Canvas automatically updated all 125 module item titles on quiz `PUT`).
+- **Instructor code pages (`28826726` in ITH216, `28828105` in PRO381-S2, `28828115` in BIT360):** Updated in place from `Instructor Notes - Participation Quiz Codes` to `Instructor Notes - Attendance Quiz Codes` with the renamed quiz titles.
+- **Tooling & docs:** Renamed `tools/create_participation_quizzes.py` -> `tools/create_attendance_quizzes.py` (with automatic in-place rename support for any legacy `Participation Quiz - Week N Day` quizzes) and `quizzes/participation/` -> `quizzes/attendance/`. Updated [`quizzes/attendance/README.md`](quizzes/attendance/README.md), [`CLAUDE.md`](CLAUDE.md), [`courses/ITH216.md`](courses/ITH216.md), [`courses/PRO381-S2.md`](courses/PRO381-S2.md), [`courses/BIT360-2026.md`](courses/BIT360-2026.md), and `.gitignore`.
+
+---
+
+## BIT360 (3644702) - Participation Quizzes (2026-11-12)
+
+Set up the Participation Quizzes for the 10-week course with `tools/create_participation_quizzes.py`: 50 ungraded surveys (Weeks 1-10 x Mon-Fri), all unpublished, each with its own topic-keyword code, appended to each Week module, plus an unpublished instructor code page (28828115). Config `quizzes/participation/BIT360.json`; codes are gitignored. Quizzes sit after the Resources pages in each module; no Quiz-section placement was attempted.
+
+---
+
+## PRO381-S2 (3644906) - Participation Quizzes (2026-11-12)
+
+Set up the Participation Quizzes for this 5-week course with `tools/create_participation_quizzes.py`. 25 ungraded surveys (Weeks 1-5 x Mon-Fri), all unpublished, each with its own topic-keyword access code. Each quiz is appended to its week module, which places it in the course's Participation section after `Participation- Week N`. The instructor-only code page was created and is unpublished. Config is `quizzes/participation/PRO381-S2.json`; codes are in the gitignored `PRO381-S2.codes.json`. Course notes: [`courses/PRO381-S2.md`](courses/PRO381-S2.md).
+
+---
+
+## ITH216 (3646987) - Participation Quizzes, pilot course (2026-11-12)
+
+New Neumont attendance requirement: one Participation Quiz per class day. Built a reusable generator, `tools/create_participation_quizzes.py`, driven by a per-course config (`quizzes/participation/{CODE}.json`). Created 50 quizzes for ITH216 (Weeks 1-10, Monday-Friday): ungraded surveys (`quiz_type=survey`), one multiple-choice question per week, anonymous submissions off, one attempt, all **unpublished**. Corey publishes each one by hand on class days.
+
+Each quiz has its own access code, a course keyword for that day (e.g. CONSOLE, VLAN, OSPF). The instructor gives the day's code in person during class. Codes live in `quizzes/participation/{CODE}.codes.json`, which is **gitignored** because the repo is public. The instructor-only page "Instructor Notes - Participation Quiz Codes" (page 28826726) lists every quiz title, ID and code. Quiz IDs 9372456-9372507. All 50 are added to their Week 1-10 modules (5 each, appended at the end of each module). Generator consolidated into one course-agnostic command (quizzes, module links and instructor page, all idempotent); the ITH216 run re-confirmed 50 skipped quizzes, 50 module links already present, and the page updated in place. Limits: no unlock/lock dates (class times not yet given); Canvas marks the first answer on each question as correct (it requires one), but the quiz is ungraded and the question is an opinion poll.
 ## BIT300 (3664301) - Course evaluation (2026-11-12)
 
 Read-only evaluation of the course: structure, pacing, PLO coverage, and hygiene. No Canvas writes. Findings and proposed plan in [`courses/BIT300.md`](courses/BIT300.md). Key points: Phoenix Project is a standalone ~8-week module (breaks 1-week pacing); no security, governance/compliance, or business-decision content (PLO3, PLO4, PLO5 gaps); orphan duplicate `[L] Systems Setup` (40498720); placeholder `Participation ??/??`; four stray published `[GIT]` pages; em dash and `<pre>` lint failures across 33 items. Structural changes await Corey's approval.
