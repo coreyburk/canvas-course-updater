@@ -32,6 +32,7 @@ Corey is an instructor at Neumont University (cburk@neumont.edu), building and a
 | canvas-api MCP server, config, failures | [docs/mcp-transport.md](docs/mcp-transport.md) |
 | Repo layout and tool list | [docs/repo-layout-and-tools.md](docs/repo-layout-and-tools.md) |
 | Session cost and model choice | [docs/cost-and-model-choice.md](docs/cost-and-model-choice.md) |
+| Preparing a course for a term (checklist) | [docs/course-prep-checklist.md](docs/course-prep-checklist.md) |
 | Session history | [CHANGELOG.md](CHANGELOG.md), newest first |
 
 ## Hard rules
