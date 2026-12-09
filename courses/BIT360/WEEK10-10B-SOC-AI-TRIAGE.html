@@ -18,7 +18,6 @@
 </tr>
 </tbody>
 </table>
-
 <table style="background-color: #fef9e7; width: 100%; border-collapse: collapse; margin-top: 15px; border: 2px solid #d4ac0d;">
 <tbody>
 <tr>
@@ -29,18 +28,58 @@
 </tr>
 </tbody>
 </table>
-
 <h3>Setup</h3>
-<p>Use the synthetic SOC dataset posted with this assignment. It was generated for this course. Do not add real logs, real credentials, or personal data to any tool or document.</p>
-<p><span style="background-color: #ffff00;"><strong>Hint:</strong></span> Work through all eight alerts before using the AI assistant. Your own first read is the baseline you will compare the AI output against.</p>
-
+<p>Use the synthetic SOC dataset described below. It was generated for this course. Do not add real logs, real credentials, or personal data to any tool or document.</p>
+<p><strong>Download the four dataset files</strong> from the course SOC folder (<a href="https://lms.neumont.edu/courses/3644702/files/folder/SOC">Files, SOC</a>):</p>
+<ul>
+<li><a href="https://lms.neumont.edu/courses/3644702/files/291333182">soc_alerts.txt</a>: the eight alerts (sourcetype <code>soc:alerts</code>)</li>
+<li><a href="https://lms.neumont.edu/courses/3644702/files/291333178">soc_winsecurity.txt</a>: Windows Security events (sourcetype <code>WinEventLog:Security</code>)</li>
+<li><a href="https://lms.neumont.edu/courses/3644702/files/291333179">soc_sysmon.txt</a>: Sysmon process and network events (sourcetype <code>Sysmon:Operational</code>)</li>
+<li><a href="https://lms.neumont.edu/courses/3644702/files/291333180">soc_proxy.txt</a>: web proxy access logs (sourcetype <code>proxy:access</code>)</li>
+</ul>
+<p>Canvas saves these as .txt files. Splunk does not care about the extension, so import them as they are.</p>
+<h4>Import into your Splunk instance</h4>
+<p>Use the Splunk instance you set up in class. Repeat these steps for each of the four files:</p>
+<ol>
+<li>In Splunk Web, select <strong>Settings</strong>, then <strong>Add Data</strong>, then <strong>Upload</strong>.</li>
+<li>Select the file you downloaded and continue.</li>
+<li>Under <strong>Source Type</strong>, choose <strong>Manual</strong> and type the sourcetype from the list above exactly (for example <code>WinEventLog:Security</code>). Do not leave it on Automatic.</li>
+<li>Set the <strong>Index</strong> to <code>main</code>.</li>
+<li>On the review screen, confirm each line starts with a timestamp such as <code>2026-12-03T14:02:17Z</code> and that the timestamp is detected. Then submit.</li>
+</ol>
+<p>Check the import with this search, which should return the event counts below:</p>
+<p><code>index=main | stats count by sourcetype</code></p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="8px">
+<tbody>
+<tr style="background-color: #2c2c2a;">
+<td style="color: #ffffff; padding: 8px;">Sourcetype</td>
+<td style="color: #ffffff; padding: 8px;">Expected events</td>
+</tr>
+<tr>
+<td style="padding: 8px;"><code>soc:alerts</code></td>
+<td style="padding: 8px;">8</td>
+</tr>
+<tr>
+<td style="padding: 8px;"><code>WinEventLog:Security</code></td>
+<td style="padding: 8px;">1,608</td>
+</tr>
+<tr>
+<td style="padding: 8px;"><code>Sysmon:Operational</code></td>
+<td style="padding: 8px;">3,872</td>
+</tr>
+<tr>
+<td style="padding: 8px;"><code>proxy:access</code></td>
+<td style="padding: 8px;">4,197</td>
+</tr>
+</tbody>
+</table>
+<p>If a count is wrong, re-import that file and check that you set the sourcetype manually. Automatic detection can assign a different sourcetype, and the events then will not match the searches in this assignment.</p>
 <h3>Part 1: Tier 1 Triage</h3>
 <ol>
-<li>Open the alert list in Splunk and review the eight alerts.</li>
+<li>Open the alert list in Splunk (<code>index=main sourcetype=soc:alerts</code>) and review the eight alerts.</li>
 <li>For each alert, record the classification (true positive, false positive, or needs escalation), the MITRE ATT&amp;CK technique ID that best fits (if any), and one sentence of evidence from the logs.</li>
 </ol>
 <p><img src="https://img.icons8.com/carbon-copy/2x/camera.png" alt="Screenshot required" width="25" height="25" loading="lazy"> Include a screenshot of the alert list and your triage table.</p>
-
 <h3>Part 2: AI-Assisted Analysis</h3>
 <p>Choose three of the eight alerts. For each one, use the approved AI assistant to do all three of these:</p>
 <ol>
@@ -49,10 +88,8 @@
 <li>Propose a triage hypothesis (what the activity most likely is).</li>
 </ol>
 <p>Record every prompt and output in the AI Use Log below. Keep the prompts short and specific. Do not paste the entire dataset.</p>
-
 <h3>Part 3: Verify the AI Output</h3>
 <p>For each AI output, check every claim against the raw logs. Run every SPL query. Find at least two errors, unsupported claims, or invented fields across your three alerts. For each one, state the evidence that shows the problem and the correction you made.</p>
-
 <h3>Part 4: Escalate and Hand Off</h3>
 <p>Escalate one incident to Tier 2 and write a one-page shift handoff. Include:</p>
 <ul>
@@ -62,30 +99,44 @@
 <li>The containment action you recommend</li>
 <li>Open questions for the next shift</li>
 </ul>
-
 <h3>AI Use Log (required)</h3>
 <p>Complete one row for every AI interaction.</p>
-<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc; margin-bottom: 15px;">
+<table style="border-collapse: collapse; width: 100%; border-color: #cccccc; border-style: solid;" border="1" cellpadding="8px">
 <tbody>
-<tr style="background-color: #2C2C2A;">
-<td style="color: #fff; padding: 8px;">#</td>
-<td style="color: #fff; padding: 8px;">Alert</td>
-<td style="color: #fff; padding: 8px;">Prompt (summary)</td>
-<td style="color: #fff; padding: 8px;">AI output (key claim)</td>
-<td style="color: #fff; padding: 8px;">Verified? (Y/N and evidence)</td>
-<td style="color: #fff; padding: 8px;">What you changed and why</td>
+<tr style="background-color: #2c2c2a;">
+<td style="color: #ffffff; padding: 8px; width: 3.28185%;">#</td>
+<td style="color: #ffffff; padding: 8px; width: 6.37066%;">Alert</td>
+<td style="color: #ffffff; padding: 8px; width: 17.8571%;">Prompt (summary)</td>
+<td style="color: #ffffff; padding: 8px; width: 19.7876%;">AI output (key claim)</td>
+<td style="color: #ffffff; padding: 8px; width: 26.6409%;">Verified? (Y/N and evidence)</td>
+<td style="color: #ffffff; padding: 8px; width: 26.0618%;">What you changed and why</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
-<td style="padding: 8px;">1</td>
-<td style="padding: 8px;">&nbsp;</td>
-<td style="padding: 8px;">&nbsp;</td>
-<td style="padding: 8px;">&nbsp;</td>
-<td style="padding: 8px;">&nbsp;</td>
-<td style="padding: 8px;">&nbsp;</td>
+<td style="padding: 8px; width: 3.28185%;">1</td>
+<td style="padding: 8px; width: 6.37066%;">&nbsp;</td>
+<td style="padding: 8px; width: 17.8571%;">&nbsp;</td>
+<td style="padding: 8px; width: 19.7876%;">&nbsp;</td>
+<td style="padding: 8px; width: 26.6409%;">&nbsp;</td>
+<td style="padding: 8px; width: 26.0618%;">&nbsp;</td>
+</tr>
+<tr>
+<td style="padding: 8px; width: 3.28185%;">2</td>
+<td style="padding: 8px; width: 6.37066%;"></td>
+<td style="padding: 8px; width: 17.8571%;"></td>
+<td style="padding: 8px; width: 19.7876%;"></td>
+<td style="padding: 8px; width: 26.6409%;"></td>
+<td style="padding: 8px; width: 26.0618%;"></td>
+</tr>
+<tr>
+<td style="padding: 8px; width: 3.28185%;">3</td>
+<td style="padding: 8px; width: 6.37066%;"></td>
+<td style="padding: 8px; width: 17.8571%;"></td>
+<td style="padding: 8px; width: 19.7876%;"></td>
+<td style="padding: 8px; width: 26.6409%;"></td>
+<td style="padding: 8px; width: 26.0618%;"></td>
 </tr>
 </tbody>
 </table>
-
 <h3>Deliverables</h3>
 <p>Submit one document (PDF or Word) that contains, in this order:</p>
 <ol>
@@ -96,7 +147,6 @@
 <li>The Part 4 Tier 2 handoff</li>
 <li>The completed AI Use Log</li>
 </ol>
-
 <table style="background-color: #eafaf1; width: 100%; border-collapse: collapse; margin-top: 15px; border: 2px solid #27ae60;">
 <tbody>
 <tr>
