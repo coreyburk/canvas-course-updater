@@ -7,11 +7,11 @@ title: Course Outline (Instructor Only)
 
 This is a 3-credit, 10-week course on the DevOps delivery cycle. Each week adds one layer to a delivery pipeline: planning and SDLC models, Git and GitHub, configuration management with Ansible, CI/CD with Jenkins and GitHub Actions, containers and OpenTofu provisioning, a security week, the Three Ways in depth, monitoring with Zabbix and SLOs, and a capstone on governance and a business decision memo.
 
-Students work on their own laptops with no cloud accounts. The lab virtual machines run locally. Machine requirements are set per term in Term Settings.
+Students work on their own laptops with no cloud accounts. The lab virtual machines run locally. The instructor sets machine requirements for each term.
 
 Each week pairs a reading block with one or more labs, and most labs build on Git, the lab machines, and tools from earlier weeks. Students who fall behind in one week usually struggle in the next, so the instructor should check setup status at the start of each unit.
 
-The follow-on course builds on this one. It drops the repeated setup, Git, Docker, and Jenkins content and gives that time to project work. This course owns setup, Git, Docker basics, and Jenkins basics. Class sessions per week are set per term in Term Settings.
+The follow-on course builds on this one. It drops the repeated setup, Git, Docker, and Jenkins content and gives that time to project work. This course owns setup, Git, Docker basics, and Jenkins basics. The instructor sets class sessions per week for each term.
 
 ## Learning Outcomes
 
@@ -119,25 +119,6 @@ The week 8 Kanban activity has no Canvas item.
 - A free GitHub account for code hosting.
 - Accounts for the AI tool used in the week 7 AI lab, where institutional policy allows.
 - No cloud accounts. The cloud target is a local container.
-
-**What moves to the follow-on course.** Items that move out of this course or are cut from it:
-
-- The self-hosted GitHub runner and the Ubuntu deploy step.
-- Image signing and SBOM generation.
-- Argo CD as a GitOps concept and lab.
-- Kubernetes RBAC, Secrets, and NetworkPolicy.
-- Prometheus and Grafana observability. This course keeps Zabbix and the SLO concept.
-- Kubernetes generally. This course keeps only a conceptual orchestration lesson in week 6.
-
-## Term Settings
-
-- Term name: [set per term]
-- First class session: [set per term]
-- Session pattern: [set per term]
-- Follow-on course: [set per term]
-- Attendance quiz schedule: [set per term]
-- Points: [adjust per term if the default in the assessment model does not fit]
-- Lab machine requirements: [confirm per term]
 
 ## Reference Links
 
