@@ -9,15 +9,16 @@ Why this exists:
   markup, and cuts token usage by ~65%.
 
 Supported templates (--template or frontmatter `template:`):
-  * page-f1     - Format 1 (BIT221 canonical student resource page, 860px)
-  * page-f2     - Format 2 (Modern Minimal student resource page, 900px)
-  * lecture     - Instructor Lecture Notes (v5.0 canonical, 860px, Instructor badge)
+  * page-f1     - Format 1 (BIT221 canonical student resource page, 860px; existing courses only)
+  * page-f2     - Format 2 (Modern Minimal student resource page, 900px; DEFAULT for new student pages)
+  * instructor  - Instructor notes and course outlines (plain, unboxed; DEFAULT for new instructor pages)
+  * lecture     - Instructor Lecture Notes (v5.0 boxed layout, 860px; existing courses only)
   * lab-notes   - Student Lab Notes (v1.0 canonical 5-section left-border boxes)
   * assignment  - Canonical 3-box Assignment (Purpose, Task, Instructions, Deliverables, Criteria)
 
 Markdown conventions:
   Frontmatter (YAML-style key: value between --- lines):
-    template: page-f1 | page-f2 | lecture | assignment
+    template: page-f1 | page-f2 | instructor | lecture | assignment
     title: Page or Assignment Title
     week: Week 1 - Topic Area          (pages/lectures)
     subtitle: Optional subtitle        (page-f2)
@@ -43,7 +44,7 @@ Markdown conventions:
   Inline / Block Callouts & Markers:
     > **Note:** ... or > **Pro tip:** ... or > **Teaching note:** ... -> Amber callout box
     > **Info:** ...                                                   -> Blue callout box
-    [SCREENSHOT]                                                      -> Camera icon <img> tag
+    [SCREENSHOT]                                                      -> Bold "Screenshot required:" text (no icon)
     [HINT]                                                            -> Yellow highlighted Hint: span
 
 Usage:
@@ -59,10 +60,8 @@ import sys
 
 from canvas_lint import lint_html, format_report
 
-SCREENSHOT_IMG = (
-    '<img src="https://img.icons8.com/carbon-copy/2x/camera.png" '
-    'alt="Screenshot required" width="25" height="25" loading="lazy">'
-)
+# Icon ban (owner directive 2026-12-09): no icon images or glyphs. Screenshots are marked in bold text.
+SCREENSHOT_IMG = '<strong>Screenshot required:</strong>'  
 HINT_SPAN = '<span style="background-color: #ffff00;"><strong>Hint:</strong></span>'
 
 
@@ -224,7 +223,13 @@ def render_blocks(md_chunk, fmt="f1", dark_bg=False):
                 i += 1
             i += 1  # skip closing ```
             escaped_code = html_lib.escape("\n".join(code_lines))
-            if fmt == "f2":
+            if fmt == "notes":
+                out.append(
+                    '<pre style="background: #f6f6f4; color: #1f1f1f; padding: 14px 16px; border: 1px solid #e5e5e0; '
+                    "font-family: 'Courier New', monospace; font-size: 0.875rem; line-height: 1.6; "
+                    f'margin: 0 0 1.25rem 0; overflow-x: auto; white-space: pre-wrap;">{escaped_code}</pre>'
+                )
+            elif fmt == "f2":
                 out.append(
                     '<pre style="background: #1e293b; color: #e2e8f0; padding: 18px 20px; border-radius: 6px; '
                     "font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.8; "
@@ -244,7 +249,7 @@ def render_blocks(md_chunk, fmt="f1", dark_bg=False):
             while i < n and lines[i].strip().startswith("|"):
                 t_lines.append(lines[i])
                 i += 1
-            out.append(render_table(t_lines, fmt=fmt))
+            out.append(render_table(t_lines, fmt=("f2" if fmt == "notes" else fmt)))
             continue
 
         # Blockquote callout
@@ -255,7 +260,12 @@ def render_blocks(md_chunk, fmt="f1", dark_bg=False):
                 i += 1
             q_text = " ".join(q_lines)
             is_blue = bool(re.match(r"^\*\*(?:Info|Note\s*\(Info\)|Reference):", q_text, re.I))
-            if fmt == "f2":
+            if fmt == "notes":
+                out.append(
+                    '<div style="margin: 0 0 1.25rem 0; padding: 0 0 0 1rem; border-left: 3px solid #cfcfc8;">'
+                    f'<p style="margin: 0; color: #2a2a2a;">{format_inline(q_text)}</p></div>'
+                )
+            elif fmt == "f2":
                 bg, border, txt_c = ("#eff6ff", "#2563eb", "#1e40af") if is_blue else ("#fef3c7", "#d97706", "#92400e")
                 out.append(
                     f'<div style="padding: 16px 20px; background: {bg}; border-left: 4px solid {border}; '
@@ -277,7 +287,9 @@ def render_blocks(md_chunk, fmt="f1", dark_bg=False):
         # Headings H3 / H4
         if stripped.startswith("### "):
             h3_text = format_inline(stripped[4:].strip(), dark_bg=dark_bg)
-            if dark_bg:
+            if fmt == "notes":
+                out.append(f'<h3 style="color: #1f1f1f; font-size: 1.05rem; margin: 1.5rem 0 0.5rem 0;">{h3_text}</h3>')
+            elif dark_bg:
                 out.append(f'<h3 style="color: #9FE1CB; border-top: 1px solid #444441; padding-top: 12px; margin-top: 16px; margin-bottom: 0.75rem;">{h3_text}</h3>')
             elif fmt == "f2":
                 out.append(f'<h3 style="color: #1a1a1a; font-size: 1.2rem; margin: 24px 0 12px 0;">{h3_text}</h3>')
@@ -340,7 +352,7 @@ def build_learning_objectives(md_chunk, fmt="f1"):
     objs = extract_bullets(md_chunk)
     if fmt == "f2":
         items = "\n".join(
-            f'    <li style="margin-bottom: 10px; color: #1a1a1a;"><span style="color: #2563eb; margin-right: 8px;">✓</span>{format_inline(o)}</li>'
+            f'    <li style="margin-bottom: 10px; color: #1a1a1a;">{format_inline(o)}</li>'
             for o in objs
         )
         return (
@@ -352,7 +364,6 @@ def build_learning_objectives(md_chunk, fmt="f1"):
 
     cards = "\n".join(
         '    <div style="background-color: #ffffff; border-radius: 6px; padding: 0.75rem 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">\n'
-        '      <span style="color: #534ab7; flex-shrink: 0;">✓</span>\n'
         f"      <span>{format_inline(o)}</span>\n"
         "    </div>"
         for o in objs
@@ -499,6 +510,27 @@ def build_page_or_lecture(meta, sections, template):
 
     out.append("</div>")
     return "\n\n".join(out)
+
+def build_instructor(meta, sections):
+    """Instructor notes: plain, unboxed, no color blocks, no icons.
+
+    No page header: Canvas shows the page title and the module shows the week.
+    Each H2 is a plain heading with a thin rule. Body text, lists, tables, and
+    code are plain. Blockquotes become a single gray left rule (teaching notes).
+    """
+    out = [
+        '<div style="max-width: 760px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; color: #1f1f1f; line-height: 1.7;">'
+    ]
+    for sec_title, sec_md in sections:
+        if sec_title:
+            out.append(
+                f'<h2 style="font-size: 1.3rem; font-weight: 600; color: #111111; margin: 2.25rem 0 0.75rem 0; '
+                f'padding-bottom: 6px; border-bottom: 1px solid #e5e5e0;">{html_lib.escape(sec_title)}</h2>'
+            )
+        if sec_md:
+            out.append(render_blocks(sec_md, fmt="notes"))
+    out.append("</div>")
+    return "\n".join(out)
 
 
 def render_purpose_box(sec_md):
@@ -661,6 +693,8 @@ def compile_markdown(md_text, template_override=None):
         return build_assignment(sections), "assignment", meta.get("title", "")
     if template == "lab-notes":
         return build_lab_notes(meta, sections), "page", meta.get("title", "")
+    if template == "instructor":
+        return build_instructor(meta, sections), "page", meta.get("title", "")
     return build_page_or_lecture(meta, sections, template), "page", meta.get("title", "")
 
 
@@ -671,7 +705,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("input", help="Input Markdown file")
     ap.add_argument("-o", "--output", required=True, help="Output HTML file")
-    ap.add_argument("--template", choices=("page-f1", "page-f2", "lecture", "lab-notes", "assignment"),
+    ap.add_argument("--template", choices=("page-f1", "page-f2", "lecture", "instructor", "lab-notes", "assignment"),
                     help="Override template from frontmatter")
     args = ap.parse_args()
 
