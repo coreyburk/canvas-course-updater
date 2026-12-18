@@ -101,7 +101,7 @@ Draw out two points. Git does not guess which change is right. And a file with m
 
 **Git Exercises (graded practice).** This is the individual practice item for the week. Students practice branching, merging, and reading `git log` on a sample repository, not on the group lab repository.
 
-**Group Git Collaboration (graded lab).** The lab item is titled "[L] Lab 3.2: Group Git Collaboration." The lab's structure is covered in the group lab part of these notes.
+**Group Git Collaboration (graded lab).** The lab item is titled "Lab 3.2: Group Git Collaboration." The lab's structure is covered in the group lab part of these notes.
 
 **Trouble spots and fixes.**
 - Git asks for a password over HTTPS. GitHub does not accept account passwords for Git operations. Students need a personal access token or the browser login flow.

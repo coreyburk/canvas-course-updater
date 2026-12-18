@@ -82,7 +82,7 @@ Name each trigger for the condition it describes, including the host, metric, an
 
 ## Lab Setup and Scaffolding
 
-The lab items for this part of the week are [L] Lab 9.1: Install Zabbix, the hosts and items part of [L] Lab 9.2: Zabbix Hosts, Items, and Graphs, and the trigger part of [L] Lab 9.3: Zabbix Triggers and Web Monitoring. Together they are the graded Zabbix core work.
+The lab items for this part of the week are Lab 9.1: Install Zabbix, the hosts and items part of Lab 9.2: Zabbix Hosts and Graphs, and the trigger part of Lab 9.3: Zabbix Triggers and Web Monitoring. Together they are the graded Zabbix core work.
 
 Prerequisites from earlier weeks: working SSH key login to the Ubuntu Server target, a clear picture of the VirtualBox network modes, and snapshot discipline. The Mint control node is where the frontend is opened.
 
