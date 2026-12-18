@@ -79,7 +79,7 @@ Each of these falls under PLO3, and each needs an owner, an action, and a test l
 
 ## Lab Setup and Scaffolding
 
-The workstation lab is optional. It is [L] Zabbix Workstation Monitoring. It is ungraded and is not a prerequisite for any graded item. No student needs it to progress through the course.
+The workstation lab is optional. It is the Zabbix Workstation Monitoring lab. It is ungraded and is not a prerequisite for any graded item. No student needs it to progress through the course.
 
 What the optional lab teaches: installing a monitoring agent on a Windows machine, applying a template the monitoring tool supplies for that operating system, and building a custom graph from a metric the template collects. It shows that monitoring applies to endpoints as well as servers, and it gives a Windows view the Linux work lacks. The skill is useful for students who will support user machines.
 

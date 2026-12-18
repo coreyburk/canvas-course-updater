@@ -101,6 +101,6 @@ Remove from the page text:
 
 Keep:
 - Teaching content, concepts, examples on made-up data, lab scaffolding described in general terms, security points, modern-context points, and the section structure in SPEC.md.
-- Canvas assignment names with their [L] or [Q] prefix. Lab names follow "[L] Lab W.N: Title", where W is the week and N is the lab order within that week (for example, "[L] Lab 4.2: Manual vs Automated"). Week 10 carries the decision memo as Lab 10.2.
+- Canvas assignment names have no [L] prefix. Lab names follow "Lab W.N: Title", where W is the week and N is the lab order within that week (for example, "Lab 4.2: Manual vs Automated"). Week 10 carries the decision memo as Lab 10.2.
 
 Report back: the slugs you changed, one line per fact you could not verify (slug and item, in one line each), and any blocking problem. Do not edit any file other than the ones you were assigned. Do not call any Canvas tool.

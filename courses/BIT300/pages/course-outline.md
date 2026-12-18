@@ -67,13 +67,13 @@ Default points; adjust per term. Points are listed on this page only.
 | Lab 4.3: Ansible Setup | 4 | 15 |
 | Lab 4.4: Ansible Playbooks | 4 | 25 |
 | Lab 5.1 and 5.2: Install Jenkins; Jenkins Jobs and Git Integration (pytest stage) | 5 | 40 |
-| Lab 5.3: GitHub Actions Pipeline and GHCR Publish | 5 | 20 |
+| Lab 5.3: GitHub Actions Pipeline | 5 | 20 |
 | Lab 6.1: Docker Basics | 6 | 20 |
 | Lab 6.2: Docker Web Server | 6 | 25 |
-| Lab 6.3: OpenTofu Plan, Apply, and Drift Detection | 6 | 30 |
+| Lab 6.3: OpenTofu and Drift Detection | 6 | 30 |
 | Lab 7.1: Pipeline Security | 7 | 25 |
 | Lab 7.2: AI Pipeline | 7 | 25 |
-| Lab 8.1: Deployment Strategies and DORA Metrics | 8 | 25 |
+| Lab 8.1: Deployment Strategies and DORA | 8 | 25 |
 | Lab 9.1 and 9.2: Install Zabbix; Zabbix Hosts, Items, and Graphs | 9 | 40 |
 | Lab 9.3: Zabbix Triggers and Web Monitoring | 9 | 30 |
 | Lab 10.1: Governance Mapping | 10 | 15 |

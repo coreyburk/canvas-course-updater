@@ -77,7 +77,7 @@ Ask students where the check runs. A check from the monitoring server sees that 
 
 ## Lab Setup and Scaffolding
 
-The lab items for this part of the week are the graphs part of [L] Lab 9.2: Zabbix Hosts, Items, and Graphs and the web part of [L] Lab 9.3: Zabbix Triggers and Web Monitoring. Together they are the graded metrics and web monitoring work.
+The lab items for this part of the week are the graphs part of Lab 9.2: Zabbix Hosts and Graphs and the web part of Lab 9.3: Zabbix Triggers and Web Monitoring. Together they are the graded metrics and web monitoring work.
 
 Prerequisites: the Zabbix server and the Ubuntu Server host from the core Zabbix work must be running and reporting. Students should understand the time buckets before they open the Metrics Analysis graphs. The web monitoring work needs outbound access from the lab network to the public sites the lab names.
 

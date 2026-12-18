@@ -93,7 +93,7 @@ Give each line a pass or not pass with a note for any failure. Do not give parti
 
 **Prerequisites from earlier weeks.** Teams need the Git model, the branch and merge commands, and the pull request flow from the earlier parts of these notes. The `.gitignore` and secret-scan habits apply to the group repository from its first commit. 
 
-**Group Git Collaboration (graded lab).** This is the team lab in the lab item "[L] Lab 3.2: Group Git Collaboration."
+**Group Git Collaboration (graded lab).** This is the team lab in the lab item "Lab 3.2: Group Git Collaboration."
 
 **Before students start.**
 - Set the team size in the group set and create the groups.
