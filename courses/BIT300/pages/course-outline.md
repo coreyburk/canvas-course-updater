@@ -63,7 +63,7 @@ Default points; adjust per term. Points are listed on this page only.
 | Lab 3.1: Git Exercises | 3 | 10 |
 | Lab 3.2: Group Git Collaboration | 3 | 25 |
 | Lab 4.1: YAML for Automation | 4 | 15 |
-| Lab 4.2: Manual vs Automated | 4 | 25 |
+| Lab 4.2: Manual vs Automated | 4 | 35 |
 | Lab 4.3: Ansible Setup | 4 | 15 |
 | Lab 4.4: Ansible Playbooks | 4 | 25 |
 | Lab 5.1 and 5.2: Install Jenkins; Jenkins Jobs and Git Integration (pytest stage) | 5 | 40 |
@@ -83,9 +83,9 @@ Default points; adjust per term. Points are listed on this page only.
 | Attendance quizzes | Each class session | 0 (ungraded) |
 | Kanban | 8 | 0 (in-class activity) |
 | Zabbix workstation lab | 9 | 0 (optional) |
-| **Default total** | | **795** |
+| **Default total** | | **805** |
 
-Labs, the decision memo, and the weekly quizzes total 595 points across all ten weeks. The Phoenix Discussions and weekly participation total 100 points each.
+Labs, the decision memo, and the weekly quizzes total 605 points across all ten weeks. The Phoenix Discussions and weekly participation total 100 points each.
 
 ## Attendance and Participation
 
