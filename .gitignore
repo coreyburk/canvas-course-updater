@@ -37,3 +37,6 @@ notes_current.html
 # Python bytecode
 __pycache__/
 *.py[cod]
+# Course pages whose filenames contain "secret" but hold no credentials (checked by content)
+!courses/BIT300/pages/stud-w3-p3-gitignore-and-secret-hygiene.md
+!courses/BIT300/pages/stud-w7-p1-pipeline-security-and-secrets.md
