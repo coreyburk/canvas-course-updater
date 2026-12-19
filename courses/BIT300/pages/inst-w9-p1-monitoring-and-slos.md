@@ -76,7 +76,7 @@ Prometheus and Grafana are the common cloud-native pairing for the ideas taught 
 
 The graded items for this week are the three Zabbix labs: the install lab, the hosts, items, and graphs lab, and the triggers and web monitoring lab. The Zabbix workstation lab is optional and not graded. Students need no reading this week.
 
-Name these lab items when you introduce the week: Lab 9.1: Install Zabbix, Lab 9.2: Zabbix Hosts and Graphs, and Lab 9.3: Zabbix Triggers and Web Monitoring. The optional item is [L] Zabbix Workstation Monitoring.
+Name these lab items when you introduce the week: Lab 9.1: Install Zabbix, Lab 9.2: Zabbix Hosts and Graphs, and Lab 9.3: Zabbix Triggers and Web Monitoring. The optional item is the Zabbix Workstation Monitoring lab.
 
 Prerequisites from earlier weeks: SSH key login to the Ubuntu Server target from the Linux Mint control node (Week 1 setup), and the habit of taking a VM snapshot before a change. This week's concepts do not depend on any earlier lab's output.
 
