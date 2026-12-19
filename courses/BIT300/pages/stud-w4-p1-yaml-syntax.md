@@ -16,7 +16,7 @@ week: Week 4 - Configuration Management
 
 Configuration management tools such as Ansible read their instructions from YAML files. A playbook, an inventory, and the variable files that a playbook loads are all YAML. The tool does not guess what you meant. It reads the structure exactly as the parser builds it. A missing space after a colon, a tab character where spaces belong, or an unquoted value that turns into a boolean can change what a task does, or stop the whole run before the first task starts.
 
-This matters for operations work for two reasons. First, a single YAML file often controls many servers, so a mistake is repeated everywhere the file is used. Second, a mistake that parses without error but reads a value the wrong way is harder to find than a syntax error. The Week 4 Manual vs Automated lab and the Ansible labs depend on you reading YAML correctly, and the Ansible Setup lab includes a short YAML check that you complete on your own. This page teaches the rules on sample data. It does not show how to answer that check.
+This matters for operations work for two reasons. First, a single YAML file often controls many servers, so a mistake is repeated everywhere the file is used. Second, a mistake that parses without error but reads a value the wrong way is harder to find than a syntax error. Lab 4.2: Manual vs Automated and Labs 4.3 and 4.4 depend on you reading YAML correctly, and Lab 4.3: Ansible Setup includes a short YAML check that you complete on your own. This page teaches the rules on sample data. It does not show how to answer that check.
 
 All examples use made-up names such as `example-web-01` and the documentation address range 192.0.2.0/24, which is reserved for examples and does not route to real machines.
 
@@ -182,7 +182,7 @@ Check the output against what you intended. The `sources` value should be a list
 
 ## Security Considerations
 
-YAML files in automation projects often hold configuration that is sensitive even when it looks harmless. A host name, an internal address, or a backup path tells an attacker where to look. Passwords, API tokens, and private keys written into a YAML file become part of the repository history the moment they are committed. Keep secrets out of plain YAML and store them in an encrypted form, such as Ansible Vault, which the Ansible Playbooks lab uses. Never commit a file that contains a real credential, even in a private repository, and even if you delete it in the next commit. The history keeps the old version.
+YAML files in automation projects often hold configuration that is sensitive even when it looks harmless. A host name, an internal address, or a backup path tells an attacker where to look. Passwords, API tokens, and private keys written into a YAML file become part of the repository history the moment they are committed. Keep secrets out of plain YAML and store them in an encrypted form, such as Ansible Vault, which Lab 4.4: Ansible Playbooks uses. Never commit a file that contains a real credential, even in a private repository, and even if you delete it in the next commit. The history keeps the old version.
 
 Use safe loaders when a program reads YAML from a file it did not write. In Python, `yaml.safe_load` builds only plain data types. The unrestricted loaders can construct arbitrary Python objects from tags in the file, which turns a configuration file into a code-execution path. Ansible and most automation tools use safe loading, but any script you write yourself should follow the same rule.
 

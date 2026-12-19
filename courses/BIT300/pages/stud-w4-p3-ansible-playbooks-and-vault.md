@@ -14,7 +14,7 @@ week: Week 4 - Configuration Management
 
 ## Why This Matters
 
-A playbook is the document that describes the state you want a set of servers to be in. Engineers run playbooks against the same hosts many times, so a playbook must be safe to run again and must show what it would change before it changes anything. The Ansible Playbooks lab asks you to write and run playbooks on your own machines, and the same concepts appear in any tool that reads a declared state and applies it to infrastructure, including the provisioning tools that many teams use alongside Ansible.
+A playbook is the document that describes the state you want a set of servers to be in. Engineers run playbooks against the same hosts many times, so a playbook must be safe to run again and must show what it would change before it changes anything. Lab 4.4: Ansible Playbooks asks you to write and run playbooks on your own machines, and the same concepts appear in any tool that reads a declared state and applies it to infrastructure, including the provisioning tools that many teams use alongside Ansible.
 
 Secrets appear in almost every playbook. A database password, an API token, or a private key must reach a managed node, and the file that describes that delivery must live in version control so that others can review it. Ansible Vault is the built-in way to encrypt those values. A vault is only as safe as the password that opens it, and a common real failure is committing that password next to the encrypted file.
 

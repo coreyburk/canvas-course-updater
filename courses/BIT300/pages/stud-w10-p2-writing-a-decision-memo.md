@@ -16,7 +16,7 @@ week: Week 10 - Governance and Decision Making
 
 A decision memo is the document a leader reads before committing money, staff time, or risk. Its job is to make a choice possible. A memo that lists every consideration and stops short of a recommendation leaves the reader with more work than before. A memo that recommends an option without naming what it costs, what it gives up, or what would change the answer is a sales pitch. The skill this page teaches is writing the decision in a form a reader can accept, question, and revisit.
 
-This week's decision memo asks you to make a business decision about on-premises hardware, cloud services, mobile access, and AI-assisted tools, using the same evidence discipline you used for the pipeline work earlier in the course. The governance mapping lab uses the NIST CSF 2.0 functions that appear in the risk section of the memo. This page supports PLO4 (business decisions on on-premises, cloud, mobile, AI, and emerging technology) and PLO5 (governance, risk, and compliance), and it builds on the pipeline and security work from earlier weeks.
+Lab 10.2: Decision Memo asks you to make a business decision about on-premises hardware, cloud services, mobile access, and AI-assisted tools, using the same evidence discipline you used for the pipeline work earlier in the course. The governance mapping lab uses the NIST CSF 2.0 functions that appear in the risk section of the memo. This page supports PLO4 (business decisions on on-premises, cloud, mobile, AI, and emerging technology) and PLO5 (governance, risk, and compliance), and it builds on the pipeline and security work from earlier weeks.
 
 ## What a Decision Memo Is
 

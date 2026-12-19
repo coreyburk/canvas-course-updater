@@ -14,7 +14,7 @@ week: Week 6 - Containers and Infrastructure as Code
 
 ## Why This Matters
 
-Infrastructure is the set of networks, storage, services, and accounts that an application runs on. When someone builds it by hand, the steps live in a person's memory, a chat log, or a shell history, and nobody can review them, repeat them, or prove what was done. Infrastructure as code moves the description into a file that can be read, reviewed, versioned, and applied the same way each time. The OpenTofu lab asks you to describe a small set of resources this way, change them, and recover from a manual change, which is the same workflow teams use on real cloud accounts.
+Infrastructure is the set of networks, storage, services, and accounts that an application runs on. When someone builds it by hand, the steps live in a person's memory, a chat log, or a shell history, and nobody can review them, repeat them, or prove what was done. Infrastructure as code moves the description into a file that can be read, reviewed, versioned, and applied the same way each time. Lab 6.3: OpenTofu and Drift Detection asks you to describe a small set of resources this way, change them, and recover from a manual change, which is the same workflow teams use on real cloud accounts.
 
 A manual change that nothing records is also a control failure. If an administrator edits a resource directly, the declared configuration and the real system no longer agree, and the next person to apply the configuration may undo a fix or break a service. Detecting that gap is the purpose of drift detection, and it is one reason this page supports PLO3 and PLO5.
 

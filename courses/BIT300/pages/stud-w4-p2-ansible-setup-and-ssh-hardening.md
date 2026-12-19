@@ -14,7 +14,7 @@ week: Week 4 - Configuration Management
 
 ## Why This Matters
 
-Configuration management starts with a control node that reaches each managed node over a secure connection and runs the same steps on every host. Before you can write a playbook, the control node must know which hosts exist, must be able to log in to them without a person typing a password, and must be configured so that its commands behave the same way each time. Ansible is the tool this course uses for that work, and the Ansible Setup lab asks you to build that foundation on your own virtual machines.
+Configuration management starts with a control node that reaches each managed node over a secure connection and runs the same steps on every host. Before you can write a playbook, the control node must know which hosts exist, must be able to log in to them without a person typing a password, and must be configured so that its commands behave the same way each time. Ansible is the tool this course uses for that work, and Lab 4.3: Ansible Setup asks you to build that foundation on your own virtual machines.
 
 The same connection is also the most valuable target on a server. A password that can be guessed, a root login that is open to the network, or a key that is copied to the wrong place gives an attacker a direct path to administrative control. Hardening the SSH service is therefore part of the setup work, not a separate task. The security decisions you make in this page determine who can run automation, and they are the first control in the PLO3 security thread that runs through the course.
 

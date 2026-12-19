@@ -16,7 +16,7 @@ week: Week 3 - Git and GitHub
 
 Most operations and development work is shared. A pipeline definition, a provisioning script, or a configuration file is read and changed by several people, and a single bad change can break a build, expose a service, or delete data. The pull request is the point where a team agrees that a change is correct before it reaches the branch everyone uses. Branch protection is the control that makes the agreement enforceable, rather than a habit people might skip under deadline pressure.
 
-The group lab this week requires each team member to contribute commits, create a branch, and get a change merged through a pull request that a teammate reviews. The workflow below applies to any repository. The sample names in this page are invented.
+Lab 3.2: Group Git Collaboration requires each team member to contribute commits, create a branch, and get a change merged through a pull request that a teammate reviews. The workflow below applies to any repository. The sample names in this page are invented.
 
 ## Remotes, Forks, and Branches
 

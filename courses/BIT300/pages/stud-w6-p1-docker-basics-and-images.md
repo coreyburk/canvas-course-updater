@@ -14,7 +14,7 @@ week: Week 6 - Containers and Infrastructure as Code
 
 ## Why This Matters
 
-Containers package an application with the libraries and settings it needs, so the same image runs the same way on a laptop, a test server, and a production host. Operations teams rely on that consistency to remove a common failure, where software works on one machine and breaks on another. The Docker Basics lab asks you to pull, run, and inspect images on your Ubuntu Server virtual machine, and the commands in this page are the ones you will use there.
+Containers package an application with the libraries and settings it needs, so the same image runs the same way on a laptop, a test server, and a production host. Operations teams rely on that consistency to remove a common failure, where software works on one machine and breaks on another. Lab 6.1: Docker Basics asks you to pull, run, and inspect images on your Ubuntu Server virtual machine, and the commands in this page are the ones you will use there.
 
 A container is also a process with its own view of the file system and its own network, and what it can reach depends on how it was started. Every port you publish, every tag you choose, and every image you trust is a decision that changes what the rest of the system can reach or what it runs. Those decisions are the first part of the security thread that runs through this week.
 

@@ -16,7 +16,7 @@ week: Week 10 - Governance and Decision Making
 
 A pipeline that builds and deploys software is also a path into production. Every gate in that path, from a code review requirement to a secret scan to a deploy approval, decides whether a change reaches users. Governance is the set of rules that says who may approve a change, what must be checked first, and how anyone can prove later that the rules were followed. Without that record, a team can say a control exists but cannot show that it ran.
 
-This week's governance mapping lab asks you to take the gates you built in this course and describe each one in the terms a risk or audit reviewer uses: which NIST CSF 2.0 function it serves, what evidence it leaves, and where that evidence lives. The same vocabulary appears in the decision memo later this week, where risk and compliance are mapped to the same six functions. This page supports PLO5 (governance, risk, and compliance) and PLO3 (security controls), and it builds on the Git review habits and pipeline gates from earlier weeks.
+Lab 10.1: Governance Mapping asks you to take the gates you built in this course and describe each one in the terms a risk or audit reviewer uses: which NIST CSF 2.0 function it serves, what evidence it leaves, and where that evidence lives. The same vocabulary appears in the decision memo later this week, where risk and compliance are mapped to the same six functions. This page supports PLO5 (governance, risk, and compliance) and PLO3 (security controls), and it builds on the Git review habits and pipeline gates from earlier weeks.
 
 ## What Governance Means for a Delivery Pipeline
 

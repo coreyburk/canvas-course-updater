@@ -16,7 +16,7 @@ week: Week 7 - Security
 
 An AI tool can write a pipeline file in seconds. It can add a test stage, change a deploy step, or reorganize jobs, and the result often looks correct. That speed is the risk. A reviewer who accepts a plausible-looking change without reading it can merge a broken test gate, a deploy with no approval, or a credential in plain text. The change still goes through the same pipeline as human work, so the review step is the control that matters.
 
-The AI pipeline lab asks you to have an AI tool draft a change to a course pipeline file, find at least one error or unsafe change, fix it, and add a required approval gate before anything deploys. This page teaches the review method and the gate concept on a made-up file. It supports PLO2 (pipelines) and PLO3 (security), and builds on the Git review habits from earlier weeks.
+Lab 7.2: AI Pipeline asks you to have an AI tool draft a change to a course pipeline file, find at least one error or unsafe change, fix it, and add a required approval gate before anything deploys. This page teaches the review method and the gate concept on a made-up file. It supports PLO2 (pipelines) and PLO3 (security), and builds on the Git review habits from earlier weeks.
 
 ## How an AI Tool Helps Draft a Pipeline Change
 

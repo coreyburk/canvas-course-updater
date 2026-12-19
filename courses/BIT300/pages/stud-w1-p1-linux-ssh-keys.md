@@ -16,7 +16,7 @@ week: Week 1 - Foundations and Setup
 
 Every server in this course is a Linux machine that you reach over the network with SSH. A password for that login can be guessed, reused, or captured, and automation tools such as Ansible also need a login that runs without someone typing a password at a prompt. Key-based login is the standard that operations teams use for this, and it is the first security control you set up on your own lab machines.
 
-The Week 1 Systems Setup lab requires your virtual machines to accept SSH key logins. Before you change anything, you need to know which account you are logged in as, how Linux decides who may read a file, and where your keys live. If you skip these basics, the most common failure is a key that works on paper but is refused because a file has the wrong permissions.
+Lab 1.1: Systems Setup requires your virtual machines to accept SSH key logins. Before you change anything, you need to know which account you are logged in as, how Linux decides who may read a file, and where your keys live. If you skip these basics, the most common failure is a key that works on paper but is refused because a file has the wrong permissions.
 
 This page uses sample names and addresses. The address 192.0.2.10 is from a documentation range reserved for examples. In your own lab, substitute the address your Ubuntu Server VM reports with ip addr.
 

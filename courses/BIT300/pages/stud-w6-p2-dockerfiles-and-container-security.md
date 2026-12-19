@@ -15,7 +15,7 @@ week: Week 6 - Containers and Infrastructure as Code
 
 ## Why This Matters
 
-A Dockerfile is the record of how an image was built. When the file is clear and pinned, anyone can rebuild the same image and inspect what it contains. When it is careless, the image carries extra files, weak defaults, and sometimes credentials that remain readable long after someone thought they were removed. Most of the security problems in container work start in the Dockerfile, which is why the Docker Web Server lab asks you to change its base image and its user settings.
+A Dockerfile is the record of how an image was built. When the file is clear and pinned, anyone can rebuild the same image and inspect what it contains. When it is careless, the image carries extra files, weak defaults, and sometimes credentials that remain readable long after someone thought they were removed. Most of the security problems in container work start in the Dockerfile, which is why Lab 6.2: Docker Web Server asks you to change its base image and its user settings.
 
 Containers also share the host's kernel, and the Docker daemon runs with root privileges on the host. Those two facts shape the rules in this page. A process running as root inside a container has more power than it needs, and anyone who can control the Docker daemon can control the host. Both points matter for PLO3, and the habits you build here carry into every later pipeline you write.
 

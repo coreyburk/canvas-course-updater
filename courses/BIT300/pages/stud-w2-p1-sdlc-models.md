@@ -16,7 +16,7 @@ week: Week 2 - SDLC and the Three Ways
 
 Every change to a piece of software, from a one-line fix to a new product, passes through a life cycle: someone decides it is needed, someone builds it, someone tests it, and someone runs it for real users. The model a team follows decides how those steps are ordered, when feedback arrives, who makes the release decision, and what counts as "done." Those choices shape cost, quality, and how quickly a team can respond when something goes wrong.
 
-The SDLC Comparison lab asks you to compare these models and reason about how they fit different situations. This page gives you the vocabulary, the comparison dimensions, and a worked example on a made-up project so you can do that reasoning yourself. It does not reach conclusions for the lab's scenarios. The Discussion 1 reading uses the same vocabulary, so the terms you learn here will appear again when you read.
+Lab 2.1: SDLC Comparison asks you to compare these models and reason about how they fit different situations. This page gives you the vocabulary, the comparison dimensions, and a worked example on a made-up project so you can do that reasoning yourself. It does not reach conclusions for the lab's scenarios. The Discussion 1 reading uses the same vocabulary, so the terms you learn here will appear again when you read.
 
 ## The Software Development Life Cycle
 

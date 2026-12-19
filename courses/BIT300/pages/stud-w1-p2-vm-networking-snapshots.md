@@ -36,7 +36,7 @@ Each virtual network adapter in VirtualBox is set to one mode. The mode decides 
 
 ### Why the lab uses NAT Network
 
-The Systems Setup lab uses NAT Network for both VMs. Three reasons drive that choice:
+Lab 1.1: Systems Setup uses NAT Network for both VMs. Three reasons drive that choice:
 
 1. Both VMs sit on the same private network, so Mint can reach Ubuntu Server by its address and run configuration commands against it.
 2. Both VMs keep outbound internet access through the host, so updates and package installs work.
