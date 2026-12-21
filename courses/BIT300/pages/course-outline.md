@@ -74,7 +74,7 @@ Default points; adjust per term. Points are listed on this page only.
 | Lab 7.1: Pipeline Security | 7 | 25 |
 | Lab 7.2: AI Pipeline | 7 | 25 |
 | Lab 8.1: Deployment Strategies and DORA | 8 | 25 |
-| Lab 9.1 and 9.2: Install Zabbix; Zabbix Hosts, Items, and Graphs | 9 | 40 |
+| Lab 9.1 and 9.2: Install Zabbix; Zabbix Hosts and Graphs | 9 | 40 |
 | Lab 9.3: Zabbix Triggers and Web Monitoring | 9 | 30 |
 | Lab 10.1: Governance Mapping | 10 | 15 |
 | Lab 10.2: Decision Memo | 10 | 50 |

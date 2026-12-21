@@ -126,7 +126,7 @@ What has not changed is the core model. The private key is the credential, the p
 - **Ed25519 keys:** the default key type in recent OpenSSH releases, short and fast. The course uses it in the lab.
 - **FIDO2 hardware keys in SSH:** supported in current OpenSSH releases. Mention as an option, not a requirement.
 - **SSH certificates:** short-lived signed keys used by many organizations. Introduce as a concept in later weeks, not as a Week 1 lab task.
-- **Ubuntu 24.04 LTS SSH defaults:** the target release. It reads drop-in configuration files, so check effective settings rather than a single file.
+- **Ubuntu 26.04 LTS SSH defaults:** the target release. It reads drop-in configuration files, so check effective settings rather than a single file.
 
 ## Reference Links
 

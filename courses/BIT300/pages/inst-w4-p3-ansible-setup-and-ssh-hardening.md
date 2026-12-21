@@ -121,7 +121,7 @@ Key-based SSH with password authentication disabled is the long-standing baselin
 
 - **Ed25519 SSH keys:** Widely recommended for new keys, with RSA at adequate length still accepted.
 - **Password authentication off:** Standard hardening baseline for server SSH access.
-- **Ubuntu Server 24.04 LTS:** The course target for managed-node work.
+- **Ubuntu Server 26.04 LTS:** The course target for managed-node work.
 - **Agentless configuration management:** Still the common way to manage existing fleets over SSH, alongside image-based approaches.
 - **Managed access services:** Some teams replace direct SSH with managed access, but the underlying keys and credentials still need the same protection.
 ## Reference Links

@@ -15,7 +15,7 @@ Status: proposal for Corey's review. Nothing here is in Canvas or in the student
 Each lab has its full steps on the page. No external QuickStart. Each lab takes about one class period.
 
 **Lab A: Install Zabbix and connect the Ubuntu server (10 points)**
-- Install Zabbix 7.0 LTS server, frontend, and agent on the Ubuntu Server 24.04 target using the Zabbix package repository (full commands, TEST on the lab image).
+- Install Zabbix 7.0 LTS server, frontend, and agent on the Ubuntu Server 26.04 target using the Zabbix package repository (full commands, TEST on the lab image).
 - Create the database, set the server password, start services, complete the setup wizard.
 - Install the agent on the Ubuntu target, set `Server` and `ServerActive`, restart, confirm port 10050 with `ss -ntl`.
 - Deliverable: dashboard screenshot, and `ss -ntl` output.

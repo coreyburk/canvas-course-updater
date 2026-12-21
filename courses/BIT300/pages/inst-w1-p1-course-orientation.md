@@ -20,7 +20,7 @@ week: Week 1 - Foundations and Setup
 - Participation is one graded item per week. Attendance is the base, and full credit depends on answering that week's attendance quizzes.
 - Attendance quizzes are ungraded, single-attempt surveys. Their access codes are shared in class and never posted to the course or the repository.
 - The Week 1 reading is Chapters 1-6 of The Phoenix Project, plus the "About The Phoenix Project" guide. Discussion 1 uses that reading and opens in Week 2.
-- Each student runs two virtual machines on one laptop: Linux Mint as the control and workstation node, and Ubuntu Server 24.04 as the target.
+- Each student runs two virtual machines on one laptop: Linux Mint as the control and workstation node, and Ubuntu Server 26.04 as the target.
 - Most setup failures are not course content. They come from virtualization turned off in firmware, a bad or missing ISO, too little memory, or a network mode that the campus blocks.
 
 ## Course Intro Notes
@@ -72,7 +72,7 @@ Point values are set in the course outline, not on this page.
 - A laptop with **32 GB of RAM**. Keep one line for any student with less memory: run one VM at a time and use snapshots.
 - Hardware virtualization turned on in firmware (Intel VT-x or AMD-V).
 - VirtualBox installed from the vendor's download page.
-- Two ISO files: Linux Mint Cinnamon, and Ubuntu Server 24.04 LTS. Students should download from the publishers' own sites and check the SHA256 checksum against the value the publisher lists.
+- Two ISO files: Linux Mint Cinnamon, and Ubuntu Server 26.04 LTS. Students should download from the publishers' own sites and check the SHA256 checksum against the value the publisher lists.
 - A free GitHub account, with a username chosen now. Group work in Week 3 needs it.
 - The GitHub Student Developer Pack, if the student is eligible through a school email. Do not make the course depend on it. Eligibility and included Actions minutes change, so check the education site for current terms.
 - No cloud account. The course runs on local machines and free GitHub accounts only.
@@ -131,14 +131,14 @@ The Systems Setup lab is a graded lab. Give class time to work on it. Watch for 
 
 ## Modern Context
 
-Laptop memory has grown, and 32 GB is now a reasonable minimum for two VMs plus a host operating system. Virtual machine tools have changed too: VirtualBox 7 is the current major line for this course, and it runs on Windows 11 with the Windows hypervisor active. Ubuntu Server 24.04 LTS is the target release, with long-term support. Linux Mint 22 is built on the Ubuntu 24.04 base, which keeps package commands the same across the two VMs.
+Laptop memory has grown, and 32 GB is now a reasonable minimum for two VMs plus a host operating system. Virtual machine tools have changed too: VirtualBox 7 is the current major line for this course, and it runs on Windows 11 with the Windows hypervisor active. Ubuntu Server 26.04 LTS is the target release, with long-term support. Linux Mint 22 is built on the Ubuntu 24.04 base, so most package commands are the same on both VMs.
 
 What has not changed is the reason for the course. Teams still split work across roles, and the delivery gap between development and operations is still the central problem. Tools change faster than the problem does.
 ## What's Current
 
 - **VirtualBox:** the hypervisor for both lab VMs. Point releases change host compatibility, so use a current release.
-- **Ubuntu Server 24.04 LTS:** the target release for the course, with standard support for the life of the course.
-- **Linux Mint 22:** built on the Ubuntu 24.04 base. The Mint VM uses the same package commands as the target.
+- **Ubuntu Server 26.04 LTS:** the target release for the course, with standard support for the life of the course.
+- **Linux Mint 22:** built on the Ubuntu 24.04 base. Most of its package commands match the target.
 - **GitHub Student Developer Pack (ongoing):** eligibility and included Actions minutes change, so check the education site for current terms.
 - **Free GitHub accounts (ongoing):** the course depends on them for code hosting and the hosted CI runners. No paid plan is required for Week 1.
 

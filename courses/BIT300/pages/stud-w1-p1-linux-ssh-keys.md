@@ -220,7 +220,7 @@ With that entry, ssh sample-server logs in with the right user and key.
 
 Password login should be turned off only after key login works. Keep your current session open while you make the change, so you have a way back in if something goes wrong.
 
-Ubuntu Server 24.04 reads extra SSH settings from files in /etc/ssh/sshd_config.d/. The setting that turns off password login is PasswordAuthentication. A drop-in file for it looks like this, with a file name you choose:
+Ubuntu Server 26.04 reads extra SSH settings from files in /etc/ssh/sshd_config.d/. The setting that turns off password login is PasswordAuthentication. A drop-in file for it looks like this, with a file name you choose:
 
 ```
 PasswordAuthentication no

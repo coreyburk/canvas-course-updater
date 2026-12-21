@@ -26,7 +26,7 @@ week: Week 5 - CI/CD Pipelines
 
 ## Lecture Content: Installing Jenkins on Linux Mint
 
-Jenkins is a Java application, so the first install step is the Java runtime the current Jenkins release requires. Students install Java, add the Jenkins package repository and its signing key from the project's official instructions, update the package index, and install the jenkins package. The service then runs under the jenkins system account and listens on port 8080 by default.
+Jenkins is a Java application, so the first install step is the Java runtime the current Jenkins release requires. The current LTS release, Jenkins 2.580.3, requires Java 21 or Java 25. Students install Java, add the Jenkins package repository and its signing key from the project's official instructions, update the package index, and install the jenkins package. The service then runs under the jenkins system account and listens on port 8080 by default.
 
 Walk the class through the service commands in order: enable and start the service, then check its status. A status line that shows active (running) is the milestone. If the status shows failed, read the last lines of the journal for the jenkins unit before changing anything. Students who reinstall without reading the log usually repeat the same failure.
 

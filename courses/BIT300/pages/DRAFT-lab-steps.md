@@ -1,6 +1,6 @@
 # DRAFT lab steps for review (repo only, not for Canvas)
 
-Drafted 2026-12-14 to fill gaps found in the restore pass. Nothing here has been run. Each block must be tested on the lab image (Linux Mint control node, Ubuntu Server 24.04 target) before it goes into a Canvas lab page. Items marked TEST are the parts most likely to need a version or syntax fix.
+Drafted 2026-12-14 to fill gaps found in the restore pass. Nothing here has been run. Each block must be tested on the lab image (Linux Mint control node, Ubuntu Server 26.04 target) before it goes into a Canvas lab page. Items marked TEST are the parts most likely to need a version or syntax fix.
 
 ## 1. Week 5: GitHub Actions publish to GHCR (for [L] GitHub Actions to GHCR)
 
@@ -83,7 +83,7 @@ Allowlist: a false positive is recorded in `.gitleaksignore` with the finding fi
 
 ## 3. Week 9: Zabbix labs (approved structure, 10/25/25)
 
-Target: Ubuntu Server 24.04 with Zabbix 7.0 LTS (assumed; confirm). Every block is TEST on the lab image before release.
+Target: Ubuntu Server 26.04 with Zabbix 7.0 LTS (assumed; confirm). Every block is TEST on the lab image before release.
 
 ### Lab A: Install Zabbix and connect the Ubuntu server (10 points)
 

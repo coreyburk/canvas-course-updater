@@ -14,7 +14,7 @@ week: Week 1 - Foundations and Setup
 
 ## Key Teaching Points
 
-- Each student runs two VMs on one laptop: Linux Mint Cinnamon as the control and workstation node, and Ubuntu Server 24.04 LTS as the target.
+- Each student runs two VMs on one laptop: Linux Mint Cinnamon as the control and workstation node, and Ubuntu Server 26.04 LTS as the target.
 - The control node makes changes to the target. Keeping them separate models the split between the system that changes and the system that receives changes.
 - NAT Network is the default lab network. It lets the two VMs reach each other and the internet, and it keeps them off the campus LAN.
 - Bridged networking gives a VM an address on the campus network. Campus Wi-Fi often blocks or limits it, so it is the fallback for students who need it, not the default.
@@ -130,12 +130,12 @@ Walk the lab in this order. Do not give the answers to the graded steps. Describ
 
 ## Modern Context
 
-Hypervisors are now commonly used on developer laptops, and the Windows security features that share hardware virtualization with VirtualBox are on by default on many machines. VirtualBox runs in that mode but can be slower. Ubuntu Server 24.04 LTS is the current long-term support release. Linux Mint 22 builds on the same Ubuntu base. The course keeps the VM model because addressing, SSH, and snapshots transfer directly to later tools.
+Hypervisors are now commonly used on developer laptops, and the Windows security features that share hardware virtualization with VirtualBox are on by default on many machines. VirtualBox runs in that mode but can be slower. Ubuntu Server 26.04 LTS is the current long-term support release. Linux Mint 22 builds on the same Ubuntu base. The course keeps the VM model because addressing, SSH, and snapshots transfer directly to later tools.
 
 ## What's Current
 
 - **VirtualBox:** the hypervisor for both lab VMs. Point releases change host compatibility, so use a current release.
-- **Ubuntu Server 24.04 LTS:** the target release used in the course.
+- **Ubuntu Server 26.04 LTS:** the target release used in the course.
 - **Linux Mint 22:** the control and workstation release, built on the same Ubuntu base.
 - **Windows hypervisor sharing:** Windows security and container features use hardware virtualization by default on many laptops. VirtualBox can run alongside them, with a performance cost.
 - **Campus Wi-Fi controls:** many networks restrict extra addresses per device. Bridged mode is unreliable on them.

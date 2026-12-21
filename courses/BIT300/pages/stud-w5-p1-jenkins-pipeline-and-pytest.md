@@ -144,7 +144,7 @@ Before a pipeline can run, the Jenkins installation needs three things in order.
 
 **Plugins.** The pipeline steps on this page, including `sh`, `archiveArtifacts`, and `junit`, come from plugins. A missing plugin makes its step unknown, and the console names the step in the error. Install the missing plugin from the plugin manager.
 
-**Java.** Jenkins runs on Java, and each Jenkins release supports only certain Java versions. The Java version on the server must be one of the versions that the current Jenkins release accepts. A version that is too old or too new prevents Jenkins from starting, or causes the log to report an unsupported runtime. Install the Java version that matches the Jenkins release before you start the service.
+**Java.** Jenkins runs on Java, and each Jenkins release supports only certain Java versions. The Java version on the server must be one of the versions that the current Jenkins release accepts. A version that is too old or too new prevents Jenkins from starting, or causes the log to report an unsupported runtime. Install Java 21 or Java 25, the versions the current Jenkins LTS release supports, before you start the service.
 
 **Workspace permissions.** Jenkins runs jobs as its own service account, and that account must be able to create and write files in the workspace directory where each build runs. A permission problem appears as a "Permission denied" message when a build tries to create a file, often inside the virtual environment step. Fix the problem by giving the service account ownership of the workspace folder, not by running Jenkins as root, which is covered in the security section below.
 
